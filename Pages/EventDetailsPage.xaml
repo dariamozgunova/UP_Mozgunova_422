@@ -1,0 +1,198 @@
+﻿<Page x:Class="UP_Mozgunova_422.Pages.EventDetailsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:UP_Mozgunova_422.Pages"
+      mc:Ignorable="d" 
+      Title="Детали мероприятия"
+      FontFamily="Comic Sans MS"
+      Loaded="Page_Loaded">
+
+    <Page.Resources>
+        <SolidColorBrush x:Key="PrimaryBackground" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="SecondaryBackground" Color="#ABCECE"/>
+        <SolidColorBrush x:Key="AccentColor" Color="#546F94"/>
+        <SolidColorBrush x:Key="TextColor" Color="#000000"/>
+        <SolidColorBrush x:Key="SecondaryTextColor" Color="#333333"/>
+        <SolidColorBrush x:Key="BorderColor" Color="#CCCCCC"/>
+
+        <Style x:Key="DetailTextBlockStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="0,5,0,5"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+
+        <Style x:Key="DetailLabelStyle" TargetType="TextBlock" BasedOn="{StaticResource DetailTextBlockStyle}">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{StaticResource AccentColor}"/>
+        </Style>
+
+        <Style x:Key="ActivityCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource PrimaryBackground}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Margin" Value="0,5,0,5"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="CornerRadius" Value="5"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Background="{StaticResource SecondaryBackground}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" 
+                Background="{StaticResource PrimaryBackground}" 
+                Padding="15"
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="0,0,0,1">
+            <DockPanel>
+                <Button x:Name="BackButton"
+                        Content="← Назад"
+                        Click="BackButtonClick"
+                        Padding="10,5"
+                        Background="{StaticResource AccentColor}"
+                        Foreground="#000000"
+                        FontSize="14"
+                        DockPanel.Dock="Left"/>
+
+                <TextBlock Text="Детальная информация о мероприятии" 
+                          FontSize="20" 
+                          FontWeight="Bold"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" 
+                     VerticalScrollBarVisibility="Auto"
+                     Padding="20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0"
+                        Width="300"
+                        Height="200"
+                        BorderBrush="{StaticResource BorderColor}"
+                        BorderThickness="1"
+                        Background="White"
+                        Margin="0,0,20,0">
+                    <Image x:Name="EventLogoImage"
+                          Stretch="Uniform"/>
+                </Border>
+
+                <StackPanel Grid.Column="1">
+                    <TextBlock x:Name="EventNameText" 
+                              FontSize="24"
+                              FontWeight="Bold"
+                              TextWrapping="Wrap"
+                              Margin="0,0,0,15"/>
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" 
+                                  Text="Дата проведения:" 
+                                  Style="{StaticResource DetailLabelStyle}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" 
+                                  x:Name="EventDateText"
+                                  Style="{StaticResource DetailTextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" 
+                                  Text="Город:" 
+                                  Style="{StaticResource DetailLabelStyle}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" 
+                                  x:Name="EventCityText"
+                                  Style="{StaticResource DetailTextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" 
+                                  Text="Направление:" 
+                                  Style="{StaticResource DetailLabelStyle}"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" 
+                                  x:Name="EventDirectionText"
+                                  Style="{StaticResource DetailTextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" 
+                                  Text="Организатор:" 
+                                  Style="{StaticResource DetailLabelStyle}"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" 
+                                  x:Name="EventOrganizerText"
+                                  Style="{StaticResource DetailTextBlockStyle}"/>
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" 
+                                  Text="Длительность:" 
+                                  Style="{StaticResource DetailLabelStyle}"/>
+                        <TextBlock Grid.Row="4" Grid.Column="1" 
+                                  x:Name="EventDurationText"
+                                  Style="{StaticResource DetailTextBlockStyle}"/>
+                    </Grid>
+
+                    <TextBlock Text="Описание:" 
+                              Style="{StaticResource DetailLabelStyle}"
+                              Margin="0,20,0,5"/>
+                    <Border BorderBrush="{StaticResource BorderColor}"
+                            BorderThickness="1"
+                            Background="#F9F9F9"
+                            Padding="10"
+                            CornerRadius="5">
+                        <TextBlock x:Name="EventDescriptionText"
+                                  FontSize="14"
+                                  TextWrapping="Wrap"/>
+                    </Border>
+
+                    <TextBlock Text="Активности мероприятия:" 
+                              Style="{StaticResource DetailLabelStyle}"
+                              Margin="0,20,0,5"/>
+
+                    <ItemsControl x:Name="ActivitiesItemsControl"
+                                 Margin="0,5,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource ActivityCardStyle}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding ActivityName}" 
+                                                  FontWeight="Bold"
+                                                  FontSize="14"/>
+                                        <TextBlock Text="{Binding Description}" 
+                                                  FontSize="12"
+                                                  TextWrapping="Wrap"
+                                                  Margin="0,5,0,0"/>
+                                        <Grid Margin="0,5,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="Время:" 
+                                                      FontSize="12"/>
+                                            <TextBlock Text="{Binding StartTime, StringFormat=HH:mm}" 
+                                                      FontSize="12"
+                                                      FontWeight="Bold"
+                                                      Grid.Column="1"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Page>

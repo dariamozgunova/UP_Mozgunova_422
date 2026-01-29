@@ -1,0 +1,855 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище ConferenceManagementModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Activities">
+          <Key>
+            <PropertyRef Name="ActivityID" />
+          </Key>
+          <Property Name="ActivityID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ActivityName" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="EventID" Type="int" Nullable="false" />
+          <Property Name="DayNumber" Type="int" Nullable="false" />
+          <Property Name="StartTime" Type="time" Precision="7" Nullable="false" />
+          <Property Name="DurationMinutes" Type="int" Nullable="false" />
+          <Property Name="ModeratorUserID" Type="int" />
+          <Property Name="WinnerUserID" Type="int" />
+        </EntityType>
+        <EntityType Name="ActivityJury">
+          <Key>
+            <PropertyRef Name="ActivityJuryID" />
+          </Key>
+          <Property Name="ActivityJuryID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ActivityID" Type="int" Nullable="false" />
+          <Property Name="UserID" Type="int" Nullable="false" />
+          <Property Name="JuryPosition" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Cities">
+          <Key>
+            <PropertyRef Name="CityID" />
+          </Key>
+          <Property Name="CityID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CityName" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Countries">
+          <Key>
+            <PropertyRef Name="CountryID" />
+          </Key>
+          <Property Name="CountryID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CountryName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="EnglishName" Type="nvarchar" MaxLength="100" />
+          <Property Name="Code" Type="nvarchar" MaxLength="10" />
+          <Property Name="Code2" Type="nvarchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="Directions">
+          <Key>
+            <PropertyRef Name="DirectionID" />
+          </Key>
+          <Property Name="DirectionID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DirectionName" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="EventModerators">
+          <Key>
+            <PropertyRef Name="EventModeratorID" />
+          </Key>
+          <Property Name="EventModeratorID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EventID" Type="int" Nullable="false" />
+          <Property Name="UserID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="EventParticipants">
+          <Key>
+            <PropertyRef Name="EventParticipantID" />
+          </Key>
+          <Property Name="EventParticipantID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EventID" Type="int" Nullable="false" />
+          <Property Name="UserID" Type="int" Nullable="false" />
+          <Property Name="RegistrationDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Events">
+          <Key>
+            <PropertyRef Name="EventID" />
+          </Key>
+          <Property Name="EventID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EventName" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="DirectionID" Type="int" />
+          <Property Name="CityID" Type="int" Nullable="false" />
+          <Property Name="StartDate" Type="date" Nullable="false" />
+          <Property Name="EndDate" Type="date" Nullable="false" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="LogoPath" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Roles">
+          <Key>
+            <PropertyRef Name="RoleID" />
+          </Key>
+          <Property Name="RoleID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RoleName" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Users">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdNumber" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="RoleID" Type="int" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="255" />
+          <Property Name="BirthDate" Type="date" />
+          <Property Name="CountryID" Type="int" />
+          <Property Name="Phone" Type="nvarchar" MaxLength="20" />
+          <Property Name="Gender" Type="nvarchar" MaxLength="20" />
+          <Property Name="PhotoPath" Type="nvarchar" MaxLength="255" />
+          <Property Name="DirectionID" Type="int" />
+        </EntityType>
+        <Association Name="FK__Activitie__Event__3864608B">
+          <End Role="Events" Type="Self.Events" Multiplicity="1" />
+          <End Role="Activities" Type="Self.Activities" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Events">
+              <PropertyRef Name="EventID" />
+            </Principal>
+            <Dependent Role="Activities">
+              <PropertyRef Name="EventID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Activitie__Moder__3A4CA8FD">
+          <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+          <End Role="Activities" Type="Self.Activities" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="Activities">
+              <PropertyRef Name="ModeratorUserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Activitie__Winne__3B40CD36">
+          <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+          <End Role="Activities" Type="Self.Activities" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="Activities">
+              <PropertyRef Name="WinnerUserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ActivityJ__Activ__43D61337">
+          <End Role="Activities" Type="Self.Activities" Multiplicity="1" />
+          <End Role="ActivityJury" Type="Self.ActivityJury" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Activities">
+              <PropertyRef Name="ActivityID" />
+            </Principal>
+            <Dependent Role="ActivityJury">
+              <PropertyRef Name="ActivityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ActivityJ__UserI__44CA3770">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="ActivityJury" Type="Self.ActivityJury" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="ActivityJury">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__EventMode__Event__3F115E1A">
+          <End Role="Events" Type="Self.Events" Multiplicity="1" />
+          <End Role="EventModerators" Type="Self.EventModerators" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Events">
+              <PropertyRef Name="EventID" />
+            </Principal>
+            <Dependent Role="EventModerators">
+              <PropertyRef Name="EventID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__EventMode__UserI__40058253">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="EventModerators" Type="Self.EventModerators" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="EventModerators">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__EventPart__Event__498EEC8D">
+          <End Role="Events" Type="Self.Events" Multiplicity="1" />
+          <End Role="EventParticipants" Type="Self.EventParticipants" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Events">
+              <PropertyRef Name="EventID" />
+            </Principal>
+            <Dependent Role="EventParticipants">
+              <PropertyRef Name="EventID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__EventPart__UserI__4A8310C6">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="EventParticipants" Type="Self.EventParticipants" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="EventParticipants">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Events__CityID__2FCF1A8A">
+          <End Role="Cities" Type="Self.Cities" Multiplicity="1" />
+          <End Role="Events" Type="Self.Events" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Cities">
+              <PropertyRef Name="CityID" />
+            </Principal>
+            <Dependent Role="Events">
+              <PropertyRef Name="CityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Events__Directio__2EDAF651">
+          <End Role="Directions" Type="Self.Directions" Multiplicity="0..1" />
+          <End Role="Events" Type="Self.Events" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Directions">
+              <PropertyRef Name="DirectionID" />
+            </Principal>
+            <Dependent Role="Events">
+              <PropertyRef Name="DirectionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Users__CountryID__3493CFA7">
+          <End Role="Countries" Type="Self.Countries" Multiplicity="0..1" />
+          <End Role="Users" Type="Self.Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Countries">
+              <PropertyRef Name="CountryID" />
+            </Principal>
+            <Dependent Role="Users">
+              <PropertyRef Name="CountryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Users__Direction__3587F3E0">
+          <End Role="Directions" Type="Self.Directions" Multiplicity="0..1" />
+          <End Role="Users" Type="Self.Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Directions">
+              <PropertyRef Name="DirectionID" />
+            </Principal>
+            <Dependent Role="Users">
+              <PropertyRef Name="DirectionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Users__RoleID__339FAB6E">
+          <End Role="Roles" Type="Self.Roles" Multiplicity="1" />
+          <End Role="Users" Type="Self.Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roles">
+              <PropertyRef Name="RoleID" />
+            </Principal>
+            <Dependent Role="Users">
+              <PropertyRef Name="RoleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище ConferenceManagementModelContainer">
+          <EntitySet Name="Activities" EntityType="Self.Activities" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ActivityJury" EntityType="Self.ActivityJury" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Cities" EntityType="Self.Cities" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Countries" EntityType="Self.Countries" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Directions" EntityType="Self.Directions" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EventModerators" EntityType="Self.EventModerators" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EventParticipants" EntityType="Self.EventParticipants" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Events" EntityType="Self.Events" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Roles" EntityType="Self.Roles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Activitie__Event__3864608B" Association="Self.FK__Activitie__Event__3864608B">
+            <End Role="Events" EntitySet="Events" />
+            <End Role="Activities" EntitySet="Activities" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Activitie__Moder__3A4CA8FD" Association="Self.FK__Activitie__Moder__3A4CA8FD">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Activities" EntitySet="Activities" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Activitie__Winne__3B40CD36" Association="Self.FK__Activitie__Winne__3B40CD36">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Activities" EntitySet="Activities" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ActivityJ__Activ__43D61337" Association="Self.FK__ActivityJ__Activ__43D61337">
+            <End Role="Activities" EntitySet="Activities" />
+            <End Role="ActivityJury" EntitySet="ActivityJury" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ActivityJ__UserI__44CA3770" Association="Self.FK__ActivityJ__UserI__44CA3770">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="ActivityJury" EntitySet="ActivityJury" />
+          </AssociationSet>
+          <AssociationSet Name="FK__EventMode__Event__3F115E1A" Association="Self.FK__EventMode__Event__3F115E1A">
+            <End Role="Events" EntitySet="Events" />
+            <End Role="EventModerators" EntitySet="EventModerators" />
+          </AssociationSet>
+          <AssociationSet Name="FK__EventMode__UserI__40058253" Association="Self.FK__EventMode__UserI__40058253">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="EventModerators" EntitySet="EventModerators" />
+          </AssociationSet>
+          <AssociationSet Name="FK__EventPart__Event__498EEC8D" Association="Self.FK__EventPart__Event__498EEC8D">
+            <End Role="Events" EntitySet="Events" />
+            <End Role="EventParticipants" EntitySet="EventParticipants" />
+          </AssociationSet>
+          <AssociationSet Name="FK__EventPart__UserI__4A8310C6" Association="Self.FK__EventPart__UserI__4A8310C6">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="EventParticipants" EntitySet="EventParticipants" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Events__CityID__2FCF1A8A" Association="Self.FK__Events__CityID__2FCF1A8A">
+            <End Role="Cities" EntitySet="Cities" />
+            <End Role="Events" EntitySet="Events" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Events__Directio__2EDAF651" Association="Self.FK__Events__Directio__2EDAF651">
+            <End Role="Directions" EntitySet="Directions" />
+            <End Role="Events" EntitySet="Events" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Users__CountryID__3493CFA7" Association="Self.FK__Users__CountryID__3493CFA7">
+            <End Role="Countries" EntitySet="Countries" />
+            <End Role="Users" EntitySet="Users" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Users__Direction__3587F3E0" Association="Self.FK__Users__Direction__3587F3E0">
+            <End Role="Directions" EntitySet="Directions" />
+            <End Role="Users" EntitySet="Users" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Users__RoleID__339FAB6E" Association="Self.FK__Users__RoleID__339FAB6E">
+            <End Role="Roles" EntitySet="Roles" />
+            <End Role="Users" EntitySet="Users" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ConferenceManagementModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Activities">
+          <Key>
+            <PropertyRef Name="ActivityID" />
+          </Key>
+          <Property Name="ActivityID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ActivityName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="EventID" Type="Int32" Nullable="false" />
+          <Property Name="DayNumber" Type="Int32" Nullable="false" />
+          <Property Name="StartTime" Type="Time" Nullable="false" Precision="7" />
+          <Property Name="DurationMinutes" Type="Int32" Nullable="false" />
+          <Property Name="ModeratorUserID" Type="Int32" />
+          <Property Name="WinnerUserID" Type="Int32" />
+          <NavigationProperty Name="Events" Relationship="Self.FK__Activitie__Event__3864608B" FromRole="Activities" ToRole="Events" />
+          <NavigationProperty Name="Users" Relationship="Self.FK__Activitie__Moder__3A4CA8FD" FromRole="Activities" ToRole="Users" />
+          <NavigationProperty Name="Users1" Relationship="Self.FK__Activitie__Winne__3B40CD36" FromRole="Activities" ToRole="Users" />
+          <NavigationProperty Name="ActivityJury" Relationship="Self.FK__ActivityJ__Activ__43D61337" FromRole="Activities" ToRole="ActivityJury" />
+        </EntityType>
+        <EntityType Name="ActivityJury">
+          <Key>
+            <PropertyRef Name="ActivityJuryID" />
+          </Key>
+          <Property Name="ActivityJuryID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ActivityID" Type="Int32" Nullable="false" />
+          <Property Name="UserID" Type="Int32" Nullable="false" />
+          <Property Name="JuryPosition" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Activities" Relationship="Self.FK__ActivityJ__Activ__43D61337" FromRole="ActivityJury" ToRole="Activities" />
+          <NavigationProperty Name="Users" Relationship="Self.FK__ActivityJ__UserI__44CA3770" FromRole="ActivityJury" ToRole="Users" />
+        </EntityType>
+        <EntityType Name="Cities">
+          <Key>
+            <PropertyRef Name="CityID" />
+          </Key>
+          <Property Name="CityID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CityName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Events" Relationship="Self.FK__Events__CityID__2FCF1A8A" FromRole="Cities" ToRole="Events" />
+        </EntityType>
+        <EntityType Name="Countries">
+          <Key>
+            <PropertyRef Name="CountryID" />
+          </Key>
+          <Property Name="CountryID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CountryName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="EnglishName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Code" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Code2" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Users" Relationship="Self.FK__Users__CountryID__3493CFA7" FromRole="Countries" ToRole="Users" />
+        </EntityType>
+        <EntityType Name="Directions">
+          <Key>
+            <PropertyRef Name="DirectionID" />
+          </Key>
+          <Property Name="DirectionID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DirectionName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Events" Relationship="Self.FK__Events__Directio__2EDAF651" FromRole="Directions" ToRole="Events" />
+          <NavigationProperty Name="Users" Relationship="Self.FK__Users__Direction__3587F3E0" FromRole="Directions" ToRole="Users" />
+        </EntityType>
+        <EntityType Name="EventModerators">
+          <Key>
+            <PropertyRef Name="EventModeratorID" />
+          </Key>
+          <Property Name="EventModeratorID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EventID" Type="Int32" Nullable="false" />
+          <Property Name="UserID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Events" Relationship="Self.FK__EventMode__Event__3F115E1A" FromRole="EventModerators" ToRole="Events" />
+          <NavigationProperty Name="Users" Relationship="Self.FK__EventMode__UserI__40058253" FromRole="EventModerators" ToRole="Users" />
+        </EntityType>
+        <EntityType Name="EventParticipants">
+          <Key>
+            <PropertyRef Name="EventParticipantID" />
+          </Key>
+          <Property Name="EventParticipantID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EventID" Type="Int32" Nullable="false" />
+          <Property Name="UserID" Type="Int32" Nullable="false" />
+          <Property Name="RegistrationDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Events" Relationship="Self.FK__EventPart__Event__498EEC8D" FromRole="EventParticipants" ToRole="Events" />
+          <NavigationProperty Name="Users" Relationship="Self.FK__EventPart__UserI__4A8310C6" FromRole="EventParticipants" ToRole="Users" />
+        </EntityType>
+        <EntityType Name="Events">
+          <Key>
+            <PropertyRef Name="EventID" />
+          </Key>
+          <Property Name="EventID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EventName" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DirectionID" Type="Int32" />
+          <Property Name="CityID" Type="Int32" Nullable="false" />
+          <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="LogoPath" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Activities" Relationship="Self.FK__Activitie__Event__3864608B" FromRole="Events" ToRole="Activities" />
+          <NavigationProperty Name="Cities" Relationship="Self.FK__Events__CityID__2FCF1A8A" FromRole="Events" ToRole="Cities" />
+          <NavigationProperty Name="Directions" Relationship="Self.FK__Events__Directio__2EDAF651" FromRole="Events" ToRole="Directions" />
+          <NavigationProperty Name="EventModerators" Relationship="Self.FK__EventMode__Event__3F115E1A" FromRole="Events" ToRole="EventModerators" />
+          <NavigationProperty Name="EventParticipants" Relationship="Self.FK__EventPart__Event__498EEC8D" FromRole="Events" ToRole="EventParticipants" />
+        </EntityType>
+        <EntityType Name="Roles">
+          <Key>
+            <PropertyRef Name="RoleID" />
+          </Key>
+          <Property Name="RoleID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RoleName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Users" Relationship="Self.FK__Users__RoleID__339FAB6E" FromRole="Roles" ToRole="Users" />
+        </EntityType>
+        <EntityType Name="Users">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="RoleID" Type="Int32" Nullable="false" />
+          <Property Name="FullName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="BirthDate" Type="DateTime" Precision="0" />
+          <Property Name="CountryID" Type="Int32" />
+          <Property Name="Phone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Gender" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="PhotoPath" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="DirectionID" Type="Int32" />
+          <NavigationProperty Name="Activities" Relationship="Self.FK__Activitie__Moder__3A4CA8FD" FromRole="Users" ToRole="Activities" />
+          <NavigationProperty Name="Activities1" Relationship="Self.FK__Activitie__Winne__3B40CD36" FromRole="Users" ToRole="Activities" />
+          <NavigationProperty Name="ActivityJury" Relationship="Self.FK__ActivityJ__UserI__44CA3770" FromRole="Users" ToRole="ActivityJury" />
+          <NavigationProperty Name="Countries" Relationship="Self.FK__Users__CountryID__3493CFA7" FromRole="Users" ToRole="Countries" />
+          <NavigationProperty Name="Directions" Relationship="Self.FK__Users__Direction__3587F3E0" FromRole="Users" ToRole="Directions" />
+          <NavigationProperty Name="EventModerators" Relationship="Self.FK__EventMode__UserI__40058253" FromRole="Users" ToRole="EventModerators" />
+          <NavigationProperty Name="EventParticipants" Relationship="Self.FK__EventPart__UserI__4A8310C6" FromRole="Users" ToRole="EventParticipants" />
+          <NavigationProperty Name="Roles" Relationship="Self.FK__Users__RoleID__339FAB6E" FromRole="Users" ToRole="Roles" />
+        </EntityType>
+        <Association Name="FK__Activitie__Event__3864608B">
+          <End Role="Events" Type="Self.Events" Multiplicity="1" />
+          <End Role="Activities" Type="Self.Activities" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Events">
+              <PropertyRef Name="EventID" />
+            </Principal>
+            <Dependent Role="Activities">
+              <PropertyRef Name="EventID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Activitie__Moder__3A4CA8FD">
+          <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+          <End Role="Activities" Type="Self.Activities" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="Activities">
+              <PropertyRef Name="ModeratorUserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Activitie__Winne__3B40CD36">
+          <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+          <End Role="Activities" Type="Self.Activities" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="Activities">
+              <PropertyRef Name="WinnerUserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ActivityJ__Activ__43D61337">
+          <End Role="Activities" Type="Self.Activities" Multiplicity="1" />
+          <End Role="ActivityJury" Type="Self.ActivityJury" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Activities">
+              <PropertyRef Name="ActivityID" />
+            </Principal>
+            <Dependent Role="ActivityJury">
+              <PropertyRef Name="ActivityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ActivityJ__UserI__44CA3770">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="ActivityJury" Type="Self.ActivityJury" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="ActivityJury">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Events__CityID__2FCF1A8A">
+          <End Role="Cities" Type="Self.Cities" Multiplicity="1" />
+          <End Role="Events" Type="Self.Events" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Cities">
+              <PropertyRef Name="CityID" />
+            </Principal>
+            <Dependent Role="Events">
+              <PropertyRef Name="CityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Users__CountryID__3493CFA7">
+          <End Role="Countries" Type="Self.Countries" Multiplicity="0..1" />
+          <End Role="Users" Type="Self.Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Countries">
+              <PropertyRef Name="CountryID" />
+            </Principal>
+            <Dependent Role="Users">
+              <PropertyRef Name="CountryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Events__Directio__2EDAF651">
+          <End Role="Directions" Type="Self.Directions" Multiplicity="0..1" />
+          <End Role="Events" Type="Self.Events" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Directions">
+              <PropertyRef Name="DirectionID" />
+            </Principal>
+            <Dependent Role="Events">
+              <PropertyRef Name="DirectionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Users__Direction__3587F3E0">
+          <End Role="Directions" Type="Self.Directions" Multiplicity="0..1" />
+          <End Role="Users" Type="Self.Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Directions">
+              <PropertyRef Name="DirectionID" />
+            </Principal>
+            <Dependent Role="Users">
+              <PropertyRef Name="DirectionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__EventMode__Event__3F115E1A">
+          <End Role="Events" Type="Self.Events" Multiplicity="1" />
+          <End Role="EventModerators" Type="Self.EventModerators" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Events">
+              <PropertyRef Name="EventID" />
+            </Principal>
+            <Dependent Role="EventModerators">
+              <PropertyRef Name="EventID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__EventMode__UserI__40058253">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="EventModerators" Type="Self.EventModerators" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="EventModerators">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__EventPart__Event__498EEC8D">
+          <End Role="Events" Type="Self.Events" Multiplicity="1" />
+          <End Role="EventParticipants" Type="Self.EventParticipants" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Events">
+              <PropertyRef Name="EventID" />
+            </Principal>
+            <Dependent Role="EventParticipants">
+              <PropertyRef Name="EventID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__EventPart__UserI__4A8310C6">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="EventParticipants" Type="Self.EventParticipants" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="EventParticipants">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Users__RoleID__339FAB6E">
+          <End Role="Roles" Type="Self.Roles" Multiplicity="1" />
+          <End Role="Users" Type="Self.Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roles">
+              <PropertyRef Name="RoleID" />
+            </Principal>
+            <Dependent Role="Users">
+              <PropertyRef Name="RoleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ConferenceManagementEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Activities" EntityType="Self.Activities" />
+          <EntitySet Name="ActivityJury" EntityType="Self.ActivityJury" />
+          <EntitySet Name="Cities" EntityType="Self.Cities" />
+          <EntitySet Name="Countries" EntityType="Self.Countries" />
+          <EntitySet Name="Directions" EntityType="Self.Directions" />
+          <EntitySet Name="EventModerators" EntityType="Self.EventModerators" />
+          <EntitySet Name="EventParticipants" EntityType="Self.EventParticipants" />
+          <EntitySet Name="Events" EntityType="Self.Events" />
+          <EntitySet Name="Roles" EntityType="Self.Roles" />
+          <EntitySet Name="Users" EntityType="Self.Users" />
+          <AssociationSet Name="FK__Activitie__Event__3864608B" Association="Self.FK__Activitie__Event__3864608B">
+            <End Role="Events" EntitySet="Events" />
+            <End Role="Activities" EntitySet="Activities" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Activitie__Moder__3A4CA8FD" Association="Self.FK__Activitie__Moder__3A4CA8FD">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Activities" EntitySet="Activities" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Activitie__Winne__3B40CD36" Association="Self.FK__Activitie__Winne__3B40CD36">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Activities" EntitySet="Activities" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ActivityJ__Activ__43D61337" Association="Self.FK__ActivityJ__Activ__43D61337">
+            <End Role="Activities" EntitySet="Activities" />
+            <End Role="ActivityJury" EntitySet="ActivityJury" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ActivityJ__UserI__44CA3770" Association="Self.FK__ActivityJ__UserI__44CA3770">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="ActivityJury" EntitySet="ActivityJury" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Events__CityID__2FCF1A8A" Association="Self.FK__Events__CityID__2FCF1A8A">
+            <End Role="Cities" EntitySet="Cities" />
+            <End Role="Events" EntitySet="Events" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Users__CountryID__3493CFA7" Association="Self.FK__Users__CountryID__3493CFA7">
+            <End Role="Countries" EntitySet="Countries" />
+            <End Role="Users" EntitySet="Users" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Events__Directio__2EDAF651" Association="Self.FK__Events__Directio__2EDAF651">
+            <End Role="Directions" EntitySet="Directions" />
+            <End Role="Events" EntitySet="Events" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Users__Direction__3587F3E0" Association="Self.FK__Users__Direction__3587F3E0">
+            <End Role="Directions" EntitySet="Directions" />
+            <End Role="Users" EntitySet="Users" />
+          </AssociationSet>
+          <AssociationSet Name="FK__EventMode__Event__3F115E1A" Association="Self.FK__EventMode__Event__3F115E1A">
+            <End Role="Events" EntitySet="Events" />
+            <End Role="EventModerators" EntitySet="EventModerators" />
+          </AssociationSet>
+          <AssociationSet Name="FK__EventMode__UserI__40058253" Association="Self.FK__EventMode__UserI__40058253">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="EventModerators" EntitySet="EventModerators" />
+          </AssociationSet>
+          <AssociationSet Name="FK__EventPart__Event__498EEC8D" Association="Self.FK__EventPart__Event__498EEC8D">
+            <End Role="Events" EntitySet="Events" />
+            <End Role="EventParticipants" EntitySet="EventParticipants" />
+          </AssociationSet>
+          <AssociationSet Name="FK__EventPart__UserI__4A8310C6" Association="Self.FK__EventPart__UserI__4A8310C6">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="EventParticipants" EntitySet="EventParticipants" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Users__RoleID__339FAB6E" Association="Self.FK__Users__RoleID__339FAB6E">
+            <End Role="Roles" EntitySet="Roles" />
+            <End Role="Users" EntitySet="Users" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище ConferenceManagementModelContainer" CdmEntityContainer="ConferenceManagementEntities">
+          <EntitySetMapping Name="Activities">
+            <EntityTypeMapping TypeName="ConferenceManagementModel.Activities">
+              <MappingFragment StoreEntitySet="Activities">
+                <ScalarProperty Name="ActivityID" ColumnName="ActivityID" />
+                <ScalarProperty Name="ActivityName" ColumnName="ActivityName" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="EventID" ColumnName="EventID" />
+                <ScalarProperty Name="DayNumber" ColumnName="DayNumber" />
+                <ScalarProperty Name="StartTime" ColumnName="StartTime" />
+                <ScalarProperty Name="DurationMinutes" ColumnName="DurationMinutes" />
+                <ScalarProperty Name="ModeratorUserID" ColumnName="ModeratorUserID" />
+                <ScalarProperty Name="WinnerUserID" ColumnName="WinnerUserID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ActivityJury">
+            <EntityTypeMapping TypeName="ConferenceManagementModel.ActivityJury">
+              <MappingFragment StoreEntitySet="ActivityJury">
+                <ScalarProperty Name="ActivityJuryID" ColumnName="ActivityJuryID" />
+                <ScalarProperty Name="ActivityID" ColumnName="ActivityID" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="JuryPosition" ColumnName="JuryPosition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Cities">
+            <EntityTypeMapping TypeName="ConferenceManagementModel.Cities">
+              <MappingFragment StoreEntitySet="Cities">
+                <ScalarProperty Name="CityID" ColumnName="CityID" />
+                <ScalarProperty Name="CityName" ColumnName="CityName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Countries">
+            <EntityTypeMapping TypeName="ConferenceManagementModel.Countries">
+              <MappingFragment StoreEntitySet="Countries">
+                <ScalarProperty Name="CountryID" ColumnName="CountryID" />
+                <ScalarProperty Name="CountryName" ColumnName="CountryName" />
+                <ScalarProperty Name="EnglishName" ColumnName="EnglishName" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Code2" ColumnName="Code2" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Directions">
+            <EntityTypeMapping TypeName="ConferenceManagementModel.Directions">
+              <MappingFragment StoreEntitySet="Directions">
+                <ScalarProperty Name="DirectionID" ColumnName="DirectionID" />
+                <ScalarProperty Name="DirectionName" ColumnName="DirectionName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EventModerators">
+            <EntityTypeMapping TypeName="ConferenceManagementModel.EventModerators">
+              <MappingFragment StoreEntitySet="EventModerators">
+                <ScalarProperty Name="EventModeratorID" ColumnName="EventModeratorID" />
+                <ScalarProperty Name="EventID" ColumnName="EventID" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EventParticipants">
+            <EntityTypeMapping TypeName="ConferenceManagementModel.EventParticipants">
+              <MappingFragment StoreEntitySet="EventParticipants">
+                <ScalarProperty Name="EventParticipantID" ColumnName="EventParticipantID" />
+                <ScalarProperty Name="EventID" ColumnName="EventID" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="RegistrationDate" ColumnName="RegistrationDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Events">
+            <EntityTypeMapping TypeName="ConferenceManagementModel.Events">
+              <MappingFragment StoreEntitySet="Events">
+                <ScalarProperty Name="EventID" ColumnName="EventID" />
+                <ScalarProperty Name="EventName" ColumnName="EventName" />
+                <ScalarProperty Name="DirectionID" ColumnName="DirectionID" />
+                <ScalarProperty Name="CityID" ColumnName="CityID" />
+                <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+                <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="LogoPath" ColumnName="LogoPath" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Roles">
+            <EntityTypeMapping TypeName="ConferenceManagementModel.Roles">
+              <MappingFragment StoreEntitySet="Roles">
+                <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+                <ScalarProperty Name="RoleName" ColumnName="RoleName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Users">
+            <EntityTypeMapping TypeName="ConferenceManagementModel.Users">
+              <MappingFragment StoreEntitySet="Users">
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="IdNumber" ColumnName="IdNumber" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="BirthDate" ColumnName="BirthDate" />
+                <ScalarProperty Name="CountryID" ColumnName="CountryID" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="PhotoPath" ColumnName="PhotoPath" />
+                <ScalarProperty Name="DirectionID" ColumnName="DirectionID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

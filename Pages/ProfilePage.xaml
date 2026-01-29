@@ -1,0 +1,250 @@
+﻿<Page x:Class="UP_Mozgunova_422.Pages.ProfilePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:UP_Mozgunova_422.Pages"
+      mc:Ignorable="d" 
+      Title="Мой профиль"
+      FontFamily="Comic Sans MS"
+      Loaded="Page_Loaded">
+
+    <Page.Resources>
+        <SolidColorBrush x:Key="PrimaryBackground" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="SecondaryBackground" Color="#ABCECE"/>
+        <SolidColorBrush x:Key="AccentColor" Color="#546F94"/>
+        <SolidColorBrush x:Key="TextColor" Color="#000000"/>
+        <SolidColorBrush x:Key="SecondaryTextColor" Color="#333333"/>
+        <SolidColorBrush x:Key="BorderColor" Color="#CCCCCC"/>
+
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Background" Value="{StaticResource AccentColor}"/>
+            <Setter Property="Foreground" Value="#000000"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource TextColor}"/>
+            <Setter Property="Margin" Value="0,5,0,2"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+        </Style>
+
+        <Style x:Key="ErrorTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="Red"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Visibility" Value="Collapsed"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Background="{StaticResource SecondaryBackground}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" 
+                Background="{StaticResource PrimaryBackground}" 
+                Padding="15"
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="0,0,0,1">
+            <TextBlock Text="Мой профиль" 
+                      FontSize="20" 
+                      FontWeight="Bold"/>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" 
+                     VerticalScrollBarVisibility="Auto"
+                     Padding="20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" 
+                           Width="300"
+                           Margin="0,0,30,0">
+                    <TextBlock Text="Фотография" 
+                              FontWeight="Bold"
+                              FontSize="16"
+                              Margin="0,0,0,10"/>
+
+                    <Border x:Name="PhotoBorder"
+                            Width="200"
+                            Height="200"
+                            BorderBrush="{StaticResource BorderColor}"
+                            BorderThickness="1"
+                            Background="White"
+                            CornerRadius="5"
+                            Margin="0,0,0,15">
+                        <Image x:Name="ProfilePhoto"
+                              Stretch="Uniform"/>
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal" 
+                               HorizontalAlignment="Center">
+                        <Button x:Name="SelectPhotoButton" 
+                               Content="Выбрать фото" 
+                               Click="SelectPhotoButtonClick"
+                               Background="{StaticResource AccentColor}"
+                               Foreground="#000000"/>
+
+                        <Button x:Name="RemovePhotoButton" 
+                               Content="Удалить фото" 
+                               Click="RemovePhotoButtonClick"
+                               Background="{StaticResource SecondaryBackground}"
+                               Margin="10,0,0,0"/>
+                    </StackPanel>
+
+                    <TextBlock Text="Рекомендуемый размер: 200×200 пикселей" 
+                              FontSize="12"
+                              Foreground="{StaticResource SecondaryTextColor}"
+                              HorizontalAlignment="Center"
+                              Margin="0,10,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Личная информация" 
+                              FontWeight="Bold"
+                              FontSize="16"
+                              Margin="0,0,0,15"/>
+
+                    <TextBlock Text="ID Number (нельзя изменить)"/>
+                    <TextBox x:Name="IdNumberTextBox" 
+                            IsReadOnly="True"
+                            Background="#F5F5F5"/>
+
+                    <TextBlock Text="Полное имя*"/>
+                    <TextBox x:Name="FullNameTextBox"/>
+                    <TextBlock x:Name="FullNameErrorTextBlock" 
+                              Style="{StaticResource ErrorTextStyle}"/>
+
+                    <TextBlock Text="Email"/>
+                    <TextBox x:Name="EmailTextBox"/>
+
+                    <Grid Margin="0,15,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" 
+                                   Margin="0,0,10,0">
+                            <TextBlock Text="Дата рождения"/>
+                            <DatePicker x:Name="BirthDatePicker"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" 
+                                   Margin="10,0,0,0">
+                            <TextBlock Text="Страна"/>
+                            <ComboBox x:Name="CountryComboBox" 
+                                     DisplayMemberPath="CountryName"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Margin="0,15,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" 
+                                   Margin="0,0,10,0">
+                            <TextBlock Text="Телефон"/>
+                            <TextBox x:Name="PhoneTextBox"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" 
+                                   Margin="10,0,0,0">
+                            <TextBlock Text="Пол"/>
+                            <ComboBox x:Name="GenderComboBox">
+                                <ComboBoxItem Content="мужской"/>
+                                <ComboBoxItem Content="женский"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+
+                    <Border Background="{StaticResource PrimaryBackground}"
+                            BorderBrush="{StaticResource BorderColor}"
+                            BorderThickness="1"
+                            CornerRadius="5"
+                            Padding="15"
+                            Margin="0,25,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Смена пароля" 
+                                      FontWeight="Bold"
+                                      FontSize="16"
+                                      Margin="0,0,0,10"/>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Новый пароль"/>
+                                    <PasswordBox x:Name="NewPasswordBox"/>
+                                    <TextBlock x:Name="PasswordErrorTextBlock" 
+                                              Style="{StaticResource ErrorTextStyle}"/>
+
+                                    <TextBlock Text="Повторите пароль" 
+                                              Margin="0,10,0,0"/>
+                                    <PasswordBox x:Name="ConfirmPasswordBox"/>
+                                </StackPanel>
+
+                                <CheckBox Grid.Column="1" 
+                                         x:Name="ShowPasswordCheckBox"
+                                         Content="Показать пароль"
+                                         VerticalAlignment="Center"
+                                         Margin="20,0,0,0"
+                                         Checked="ShowPasswordCheckBox_Checked"
+                                         Unchecked="ShowPasswordCheckBox_Unchecked"/>
+                            </Grid>
+
+                            <TextBox x:Name="VisiblePasswordBox"
+                                    Visibility="Collapsed"
+                                    Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal" 
+                               HorizontalAlignment="Right"
+                               Margin="0,20,0,0">
+                        <Button x:Name="CancelButton" 
+                               Content="Отмена" 
+                               Click="CancelButtonClick"
+                               Background="#999999"
+                               Foreground="#000000"
+                               Margin="0,0,15,0"/>
+
+                        <Button x:Name="SaveButton" 
+                               Content="Сохранить изменения" 
+                               Click="SaveButtonClick"
+                               Background="{StaticResource AccentColor}"
+                               Foreground="#000000"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Page>

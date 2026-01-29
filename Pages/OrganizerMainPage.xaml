@@ -1,0 +1,97 @@
+﻿<Page x:Class="UP_Mozgunova_422.Pages.OrganizerMainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:UP_Mozgunova_422.Pages"
+      mc:Ignorable="d" 
+      Title="Панель организатора"
+      FontFamily="Comic Sans MS"
+      Loaded="Page_Loaded">
+
+    <Page.Resources>
+        <SolidColorBrush x:Key="PrimaryBackground" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="SecondaryBackground" Color="#ABCECE"/>
+        <SolidColorBrush x:Key="AccentColor" Color="#546F94"/>
+        <SolidColorBrush x:Key="TextColor" Color="#000000"/>
+        <SolidColorBrush x:Key="SecondaryTextColor" Color="#333333"/>
+        <SolidColorBrush x:Key="BorderColor" Color="#CCCCCC"/>
+
+        <Style x:Key="ControlButtonStyle" TargetType="Button">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Background" Value="{StaticResource AccentColor}"/>
+            <Setter Property="Foreground" Value="#000000"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Background="{StaticResource SecondaryBackground}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" 
+                Background="{StaticResource PrimaryBackground}" 
+                Padding="15"
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" 
+                           Orientation="Horizontal"
+                           VerticalAlignment="Center">
+                    <Border Width="50" 
+                           Height="50" 
+                           CornerRadius="25"
+                           BorderBrush="{StaticResource BorderColor}"
+                           BorderThickness="2"
+                           Margin="0,0,15,0">
+                        <Image x:Name="OrganizerPhoto"
+                              Stretch="Uniform"/>
+                    </Border>
+
+                    <StackPanel>
+                        <TextBlock x:Name="WelcomeTextBlock"
+                                  FontSize="16"
+                                  FontWeight="Bold"/>
+                        <TextBlock x:Name="TimeOfDayTextBlock"
+                                  FontSize="14"
+                                  Foreground="{StaticResource SecondaryTextColor}"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" 
+                           Orientation="Horizontal">
+                    <Button x:Name="ProfileButton"
+                            Content="Мой профиль"
+                            Style="{StaticResource ControlButtonStyle}"
+                            Click="ProfileButton_Click"/>
+
+                    <Button x:Name="EventsButton"
+                            Content="Мероприятия"
+                            Style="{StaticResource ControlButtonStyle}"
+                            Click="EventsButton_Click"
+                            Margin="10,0,0,0"/>
+
+                    <Button x:Name="ActivitiesButton"
+                            Content="Активности"
+                            Style="{StaticResource ControlButtonStyle}"
+                            Click="ActivitiesButton_Click"
+                            Margin="10,0,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Frame Grid.Row="1" 
+               x:Name="MainFrame"
+               NavigationUIVisibility="Hidden"/>
+    </Grid>
+</Page>
